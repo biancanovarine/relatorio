@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório Executivo • Dr. Renato Hiroaki Yamashita</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js 4.x CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Leaflet.js CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            teal: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @media print {
+      body { background-color: #ffffff !important; }
+      .no-print { display: none !important; }
+      .shadow-xl, .shadow-sm, .shadow-lg { box-shadow: none !important; }
+      .page-break { page-break-before: always; }
+      .rounded-\[2rem\] { border-radius: 1rem !important; }
+      #map { height: 350px !important; }
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- HEADER PRINCIPAL -->
+    <header class="bg-white rounded-[2rem] p-6 lg:p-8 border border-slate-200/60 shadow-xl shadow-slate-200/40 transition-all">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-teal-600 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-teal-600/30">
+              RY
+            </div>
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Dr. Renato Hiroaki Yamashita</h1>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span class="text-teal-700 font-semibold text-sm">Coloproctologia &amp; Cirurgia Geral</span>
+                <span class="text-slate-300">•</span>
+                <span class="text-slate-500 text-xs sm:text-sm font-medium">Período Analisado: 01/10/2026 - 30/11/2026</span>
+                <span class="text-slate-300">•</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200/70">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>
+                  Ativo desde 09/2022
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-500 font-medium">
+                <span>Investimento Mensal: <strong class="text-slate-800">R$ 5.000,00</strong> (R$ 3.750 Ads / R$ 1.250 Gestão)</span>
+                <span class="text-slate-300">•</span>
+                <span>5 Praças Ativas: Osasco, São Paulo, Arujá, Guarulhos e Itaquaquecetuba</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges em linha única compacta -->
+        <div class="flex items-center flex-wrap gap-2.5">
+          <!-- Selo M360 -->
+          <div class="flex items-center gap-2 bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-semibold tracking-wide shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+            M360
+          </div>
+
+          <!-- Selo Doctoralia com 5 Estrelas Amarelas -->
+          <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-900">
+            <span>Doctoralia • 1.447 Opiniões</span>
+            <span class="text-amber-500 tracking-wider">★★★★★</span>
+          </div>
+
+          <!-- Botão Exportar PDF -->
+          <button onclick="window.print()" class="no-print inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3.5 py-1.5 rounded-xl font-semibold text-xs transition shadow-sm active:scale-95">
+            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Exportar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SEÇÃO 1: 6 KPI CARDS -->
+    <section>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        
+        <!-- Card 1: Impressões -->
+        <div class="bg-white rounded-[2rem] p-5 border border-slate-200/60 shadow-lg shadow-slate-200/30 flex flex-col justify-between hover:border-teal-500/50 transition duration-300">
+          <div>
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Impressões</span>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl xl:text-3xl font-extrabold text-slate-900">52.619</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 font-medium mt-4">Exibições nas 5 cidades da Grande SP</p>
+        </div>
+
+        <!-- Card 2: Cliques Diretos -->
+        <div class="bg-white rounded-[2rem] p-5 border border-slate-200/60 shadow-lg shadow-slate-200/30 flex flex-col justify-between hover:border-teal-500/50 transition duration-300">
+          <div>
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Cliques Diretos</span>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl xl:text-3xl font-extrabold text-slate-900">2.129</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-teal-700 font-medium mt-4">Tráfego qualificado direcionado ao perfil</p>
+        </div>
+
+        <!-- Card 3: CTR Consolidado -->
+        <div class="bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent rounded-[2rem] p-5 border-2 border-amber-400/60 shadow-lg shadow-amber-500/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-amber-900 uppercase tracking-wider">CTR</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-400 text-amber-950">+27,8%</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span class="text-2xl xl:text-3xl font-extrabold text-amber-700">4,05%</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-amber-800 font-semibold mt-4">vs 3,17% média Google Saúde</p>
+        </div>
+
+        <!-- Card 4: Acessos Doctoralia -->
+        <div class="bg-white rounded-[2rem] p-5 border border-slate-200/60 shadow-lg shadow-slate-200/30 flex flex-col justify-between hover:border-teal-500/50 transition duration-300">
+          <div>
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Acessos Perfil</span>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl xl:text-3xl font-extrabold text-slate-900">2.303</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-teal-800 font-bold mt-4">92,44% originados do Ads</p>
+        </div>
+
+        <!-- Card 5: Cliques no Telefone / Ligações -->
+        <div class="bg-white rounded-[2rem] p-5 border border-teal-500/50 shadow-lg shadow-teal-500/10 flex flex-col justify-between hover:border-teal-600 transition duration-300">
+          <div>
+            <span class="text-[11px] font-bold text-teal-900 uppercase tracking-wider">Cliques Telefone</span>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl xl:text-3xl font-black text-teal-700">525</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium mt-4">Ligações / contatos telefônicos</p>
+        </div>
+
+        <!-- Card 6: CPC Médio & Conversões -->
+        <div class="bg-white rounded-[2rem] p-5 border border-slate-200/60 shadow-lg shadow-slate-200/30 flex flex-col justify-between hover:border-teal-500/50 transition duration-300">
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">CPC Médio</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-teal-100 text-teal-800">29 Conv.</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl xl:text-3xl font-extrabold text-slate-900">R$ 3,01</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 font-medium mt-4">Custo médio consolidado por clique</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: DESEMPENHO POR LOCALIDADE (CAMPANHAS CONSOLIDADAS) -->
+    <section class="bg-white rounded-[2rem] p-6 lg:p-8 border border-slate-200/60 shadow-lg shadow-slate-200/30">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Desempenho por Localidade (Campanhas Consolidadas)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Soma consolidada de Especialidade e Serviços por praça de atendimento, além da campanha institucional de Nome.</p>
+        </div>
+        <span class="text-xs font-semibold px-3 py-1.5 bg-slate-100 text-slate-700 rounded-xl self-start sm:self-auto">
+          5 Localidades + Nome
+        </span>
+      </div>
+
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse min-w-[780px]">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider bg-slate-50/80">
+              <th class="py-3 px-4 rounded-l-xl">Localidade / Frente</th>
+              <th class="py-3 px-3 text-right">Impressões</th>
+              <th class="py-3 px-3 text-right">Cliques</th>
+              <th class="py-3 px-3 text-right">CTR</th>
+              <th class="py-3 px-3 text-right">CPC Médio</th>
+              <th class="py-3 px-3 text-right">Topo Pg. (Top 3)</th>
+              <th class="py-3 px-3 text-right">1ª Pos. Abs.</th>
+              <th class="py-3 px-3 text-right">Ganho Leilão</th>
+              <th class="py-3 px-4 text-right rounded-r-xl">Conversões</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
+            <tr class="bg-teal-50/30 hover:bg-teal-50/60 transition">
+              <td class="py-3.5 px-4 font-bold text-slate-900">Arujá</td>
+              <td class="py-3.5 px-3 text-right font-medium">20.862</td>
+              <td class="py-3.5 px-3 text-right font-bold text-teal-700">789</td>
+              <td class="py-3.5 px-3 text-right font-semibold">3,78%</td>
+              <td class="py-3.5 px-3 text-right font-medium">R$ 3,56</td>
+              <td class="py-3.5 px-3 text-right font-medium">74,99%</td>
+              <td class="py-3.5 px-3 text-right font-medium">28,11%</td>
+              <td class="py-3.5 px-3 text-right font-bold text-slate-900">30,48%</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-teal-800">11</td>
+            </tr>
+            <tr class="hover:bg-teal-50/30 transition">
+              <td class="py-3.5 px-4 font-bold text-slate-900">Osasco</td>
+              <td class="py-3.5 px-3 text-right font-medium">9.918</td>
+              <td class="py-3.5 px-3 text-right font-bold text-teal-700">369</td>
+              <td class="py-3.5 px-3 text-right font-semibold">3,72%</td>
+              <td class="py-3.5 px-3 text-right font-medium">R$ 2,95</td>
+              <td class="py-3.5 px-3 text-right font-medium">74,35%</td>
+              <td class="py-3.5 px-3 text-right font-medium">22,85%</td>
+              <td class="py-3.5 px-3 text-right font-bold text-slate-900">26,06%</td>
+              <td class="py-3.5 px-4 text-right text-slate-400">0</td>
+            </tr>
+            <tr class="hover:bg-teal-50/30 transition">
+              <td class="py-3.5 px-4 font-bold text-slate-900">São Paulo</td>
+              <td class="py-3.5 px-3 text-right font-medium">8.893</td>
+              <td class="py-3.5 px-3 text-right font-bold text-teal-700">341</td>
+              <td class="py-3.5 px-3 text-right font-semibold">3,83%</td>
+              <td class="py-3.5 px-3 text-right font-medium">R$ 2,79</td>
+              <td class="py-3.5 px-3 text-right font-medium">72,43%</td>
+              <td class="py-3.5 px-3 text-right font-medium">19,57%</td>
+              <td class="py-3.5 px-3 text-right font-bold text-slate-900">21,45%</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-teal-800">4</td>
+            </tr>
+            <tr class="hover:bg-teal-50/30 transition">
+              <td class="py-3.5 px-4 font-bold text-slate-900">Guarulhos</td>
+              <td class="py-3.5 px-3 text-right font-medium">5.996</td>
+              <td class="py-3.5 px-3 text-right font-bold text-teal-700">257</td>
+              <td class="py-3.5 px-3 text-right font-semibold">4,29%</td>
+              <td class="py-3.5 px-3 text-right font-medium">R$ 2,89</td>
+              <td class="py-3.5 px-3 text-right font-medium">74,20%</td>
+              <td class="py-3.5 px-3 text-right font-medium">23,36%</td>
+              <td class="py-3.5 px-3 text-right font-bold text-slate-900">27,70%</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-teal-800">3</td>
+            </tr>
+            <tr class="hover:bg-teal-50/30 transition">
+              <td class="py-3.5 px-4 font-bold text-slate-900">Itaquaquecetuba</td>
+              <td class="py-3.5 px-3 text-right font-medium">6.400</td>
+              <td class="py-3.5 px-3 text-right font-bold text-teal-700">256</td>
+              <td class="py-3.5 px-3 text-right font-semibold">4,00%</td>
+              <td class="py-3.5 px-3 text-right font-medium">R$ 2,88</td>
+              <td class="py-3.5 px-3 text-right font-medium">75,83%</td>
+              <td class="py-3.5 px-3 text-right font-medium">25,12%</td>
+              <td class="py-3.5 px-3 text-right font-bold text-slate-900">29,99%</td>
+              <td class="py-3.5 px-4 text-right text-slate-400">0</td>
+            </tr>
+            <tr class="bg-amber-50/50 hover:bg-amber-50 transition">
+              <td class="py-3.5 px-4 font-bold text-amber-950">Nome (Institucional)</td>
+              <td class="py-3.5 px-3 text-right font-medium">550</td>
+              <td class="py-3.5 px-3 text-right font-bold text-amber-700">117</td>
+              <td class="py-3.5 px-3 text-right font-extrabold text-amber-600">21,27%</td>
+              <td class="py-3.5 px-3 text-right font-medium">R$ 0,77</td>
+              <td class="py-3.5 px-3 text-right font-medium">87,27%</td>
+              <td class="py-3.5 px-3 text-right font-medium">50,30%</td>
+              <td class="py-3.5 px-3 text-right font-bold text-slate-900">87,63%</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-amber-800">11</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="bg-slate-900 text-white font-extrabold text-xs">
+              <td class="py-3.5 px-4 rounded-l-xl">Total / Médias Consolidadas</td>
+              <td class="py-3.5 px-3 text-right text-teal-300">52.619</td>
+              <td class="py-3.5 px-3 text-right text-teal-300">2.129</td>
+              <td class="py-3.5 px-3 text-right text-amber-300">4,05%</td>
+              <td class="py-3.5 px-3 text-right">R$ 3,01</td>
+              <td class="py-3.5 px-3 text-right">74,58%</td>
+              <td class="py-3.5 px-3 text-right">25,00%</td>
+              <td class="py-3.5 px-3 text-right">28,34%</td>
+              <td class="py-3.5 px-4 text-right text-emerald-300 rounded-r-xl">29</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: PALAVRAS-CHAVE CONSOLIDADAS -->
+    <section class="bg-white rounded-[2rem] p-6 lg:p-8 border border-slate-200/60 shadow-lg shadow-slate-200/30">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Palavras-Chave com Maior Desempenho (Consolidadas)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Termos iguais unificados (&gt; 20 cliques), destacando em <strong>esmeralda</strong> as palavras-chave que geraram conversões diretas.</p>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-xl">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            Com Conversão (7 termos)
+          </span>
+          <span class="text-xs font-semibold px-3 py-1.5 bg-slate-100 text-slate-700 rounded-xl">
+            14 Termos (&gt; 20 Cliques)
+          </span>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider bg-slate-50/80">
+              <th class="py-3 px-4 rounded-l-xl">Palavra-Chave de Pesquisa (Unificada)</th>
+              <th class="py-3 px-4 text-right">Impressões</th>
+              <th class="py-3 px-4 text-right">Cliques</th>
+              <th class="py-3 px-4 text-right">CTR</th>
+              <th class="py-3 px-4 text-right">CPC Médio</th>
+              <th class="py-3 px-4 text-right rounded-r-xl">Conversões</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
+            <!-- Com Conversão (1) -->
+            <tr class="bg-emerald-50/85 hover:bg-emerald-100/80 transition border-l-4 border-emerald-600 text-emerald-950 font-semibold">
+              <td class="py-3.5 px-4 flex items-center gap-2 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                cirurgia vesícula
+              </td>
+              <td class="py-3.5 px-4 text-right font-bold">17.797</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-emerald-900">565</td>
+              <td class="py-3.5 px-4 text-right font-bold text-emerald-700">3,17%</td>
+              <td class="py-3.5 px-4 text-right font-medium">R$ 3,26</td>
+              <td class="py-3.5 px-4 text-right">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">1</span>
+              </td>
+            </tr>
+            <!-- Com Conversão (1) -->
+            <tr class="bg-emerald-50/85 hover:bg-emerald-100/80 transition border-l-4 border-emerald-600 text-emerald-950 font-semibold">
+              <td class="py-3.5 px-4 flex items-center gap-2 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                especialista hemorroida
+              </td>
+              <td class="py-3.5 px-4 text-right font-bold">6.345</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-emerald-900">305</td>
+              <td class="py-3.5 px-4 text-right font-bold text-emerald-700">4,81%</td>
+              <td class="py-3.5 px-4 text-right font-medium">R$ 3,39</td>
+              <td class="py-3.5 px-4 text-right">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">1</span>
+              </td>
+            </tr>
+            <!-- Sem Conversão -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3 px-4 font-medium">cirurgião hérnia</td>
+              <td class="py-3 px-4 text-right font-medium">9.369</td>
+              <td class="py-3 px-4 text-right font-bold text-slate-900">294</td>
+              <td class="py-3 px-4 text-right font-semibold text-slate-800">3,14%</td>
+              <td class="py-3 px-4 text-right font-medium">R$ 2,92</td>
+              <td class="py-3 px-4 text-right text-slate-400">0</td>
+            </tr>
+            <!-- Com Conversão (2) -->
+            <tr class="bg-emerald-50/85 hover:bg-emerald-100/80 transition border-l-4 border-emerald-600 text-emerald-950 font-semibold">
+              <td class="py-3.5 px-4 flex items-center gap-2 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                especialista hérnia
+              </td>
+              <td class="py-3.5 px-4 text-right font-bold">3.105</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-emerald-900">168</td>
+              <td class="py-3.5 px-4 text-right font-bold text-emerald-700">5,41%</td>
+              <td class="py-3.5 px-4 text-right font-medium">R$ 3,18</td>
+              <td class="py-3.5 px-4 text-right">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">2</span>
+              </td>
+            </tr>
+            <!-- Com Conversão (10) -->
+            <tr class="bg-emerald-50/85 hover:bg-emerald-100/80 transition border-l-4 border-emerald-600 text-emerald-950 font-semibold">
+              <td class="py-3.5 px-4 flex items-center gap-2 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                cirurgião bariátrica
+              </td>
+              <td class="py-3.5 px-4 text-right font-bold">2.743</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-emerald-900">114</td>
+              <td class="py-3.5 px-4 text-right font-bold text-emerald-700">4,16%</td>
+              <td class="py-3.5 px-4 text-right font-medium">R$ 3,59</td>
+              <td class="py-3.5 px-4 text-right">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">10</span>
+              </td>
+            </tr>
+            <!-- Com Conversão (2) -->
+            <tr class="bg-emerald-50/85 hover:bg-emerald-100/80 transition border-l-4 border-emerald-600 text-emerald-950 font-semibold">
+              <td class="py-3.5 px-4 flex items-center gap-2 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                especialista bariátrica
+              </td>
+              <td class="py-3.5 px-4 text-right font-bold">1.541</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-emerald-900">109</td>
+              <td class="py-3.5 px-4 text-right font-bold text-emerald-700">7,07%</td>
+              <td class="py-3.5 px-4 text-right font-medium">R$ 3,32</td>
+              <td class="py-3.5 px-4 text-right">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">2</span>
+              </td>
+            </tr>
+            <!-- Sem Conversão -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3 px-4 font-medium">exame anuscopia</td>
+              <td class="py-3 px-4 text-right font-medium">2.394</td>
+              <td class="py-3 px-4 text-right font-bold text-slate-900">107</td>
+              <td class="py-3 px-4 text-right font-semibold text-slate-700">4,47%</td>
+              <td class="py-3 px-4 text-right font-medium">R$ 1,44</td>
+              <td class="py-3 px-4 text-right text-slate-400">0</td>
+            </tr>
+            <!-- Sem Conversão -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3 px-4 font-medium">especialista vesícula</td>
+              <td class="py-3 px-4 text-right font-medium">2.040</td>
+              <td class="py-3 px-4 text-right font-medium">94</td>
+              <td class="py-3 px-4 text-right font-semibold text-slate-700">4,61%</td>
+              <td class="py-3 px-4 text-right font-medium">R$ 3,16</td>
+              <td class="py-3 px-4 text-right text-slate-400">0</td>
+            </tr>
+            <!-- Sem Conversão -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3 px-4 font-medium">cirurgião vesícula</td>
+              <td class="py-3 px-4 text-right font-medium">3.945</td>
+              <td class="py-3 px-4 text-right font-medium">70</td>
+              <td class="py-3 px-4 text-right font-semibold text-slate-600">1,77%</td>
+              <td class="py-3 px-4 text-right font-medium">R$ 3,32</td>
+              <td class="py-3 px-4 text-right text-slate-400">0</td>
+            </tr>
+            <!-- Com Conversão (3 - Marca) -->
+            <tr class="bg-emerald-50/85 hover:bg-emerald-100/80 transition border-l-4 border-emerald-600 text-emerald-950 font-semibold">
+              <td class="py-3.5 px-4 flex items-center gap-2 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                renato hiroaki yamashita (marca)
+              </td>
+              <td class="py-3.5 px-4 text-right font-bold">307</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-emerald-900">66</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-emerald-700">21,50%</td>
+              <td class="py-3.5 px-4 text-right font-medium">R$ 0,74</td>
+              <td class="py-3.5 px-4 text-right">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">3</span>
+              </td>
+            </tr>
+            <!-- Sem Conversão -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3 px-4 font-medium">cirurgia bariátrica preço</td>
+              <td class="py-3 px-4 text-right font-medium">938</td>
+              <td class="py-3 px-4 text-right font-medium">63</td>
+              <td class="py-3 px-4 text-right font-semibold text-slate-700">6,72%</td>
+              <td class="py-3 px-4 text-right font-medium">R$ 2,91</td>
+              <td class="py-3 px-4 text-right text-slate-400">0</td>
+            </tr>
+            <!-- Com Conversão (8 - Marca) -->
+            <tr class="bg-emerald-50/85 hover:bg-emerald-100/80 transition border-l-4 border-emerald-600 text-emerald-950 font-semibold">
+              <td class="py-3.5 px-4 flex items-center gap-2 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                hiroaki yamashita renato (marca)
+              </td>
+              <td class="py-3.5 px-4 text-right font-bold">243</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-emerald-900">51</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-emerald-700">20,99%</td>
+              <td class="py-3.5 px-4 text-right font-medium">R$ 0,81</td>
+              <td class="py-3.5 px-4 text-right">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">8</span>
+              </td>
+            </tr>
+            <!-- Sem Conversão -->
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3 px-4 font-medium">especialista fissura anal</td>
+              <td class="py-3 px-4 text-right font-medium">658</td>
+              <td class="py-3 px-4 text-right font-medium">45</td>
+              <td class="py-3 px-4 text-right font-semibold text-slate-700">6,84%</td>
+              <td class="py-3 px-4 text-right font-medium">R$ 3,31</td>
+              <td class="py-3 px-4 text-right text-slate-400">0</td>
+            </tr>
+            <!-- Com Conversão (2) -->
+            <tr class="bg-emerald-50/85 hover:bg-emerald-100/80 transition border-l-4 border-emerald-600 text-emerald-950 font-semibold">
+              <td class="py-3.5 px-4 flex items-center gap-2 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                cirurgião bariatrico sp
+              </td>
+              <td class="py-3.5 px-4 text-right font-bold">558</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-emerald-900">39</td>
+              <td class="py-3.5 px-4 text-right font-bold text-emerald-700">6,99%</td>
+              <td class="py-3.5 px-4 text-right font-medium">R$ 3,28</td>
+              <td class="py-3.5 px-4 text-right">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">2</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: HISTÓRICO DE AGENDAMENTOS & PACIENTES NOVOS -->
+    <section class="bg-white rounded-[2rem] p-6 lg:p-8 border border-slate-200/60 shadow-lg shadow-slate-200/30">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Histórico de Agendamentos &amp; Pacientes Novos</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800">
+              Janeiro a Novembro 2026
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">Evolução mensal do volume total de consultas e entrada consistente de novos pacientes ao longo do ano.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold text-teal-900 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-xl">
+          <span>3.719 Agendamentos • 1.449 Novos</span>
+        </div>
+      </div>
+
+      <!-- GRÁFICO HISTÓRICO COM RÓTULOS NATIVOS NÍTIDOS NAS BARRAS -->
+      <div class="h-80 sm:h-96 relative">
+        <canvas id="appointmentsHistoryChart"></canvas>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: PERFORMANCE GEOGRÁFICA -->
+    <section class="bg-white rounded-[2rem] p-6 lg:p-8 border border-slate-200/60 shadow-lg shadow-slate-200/30">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Performance Geográfica • Praças de Atendimento</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Distribuição estratégica nas 5 localidades atendidas na Grande São Paulo e Alto Tietê.</p>
+        </div>
+        <span class="text-xs font-semibold px-3 py-1.5 bg-slate-100 text-slate-700 rounded-xl self-start sm:self-auto">
+          5 Cidades Estratégicas
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Mapa Leaflet Interativo (Apenas Pinos sem Raio) -->
+        <div class="lg:col-span-2 rounded-2xl overflow-hidden border border-slate-200 shadow-inner h-80 sm:h-[25rem] relative">
+          <div id="map" class="w-full h-full"></div>
+        </div>
+
+        <!-- Card Lateral com Resumo das 5 Cidades -->
+        <div class="bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-teal-400">Praças Ativas</h3>
+            <p class="text-xs text-slate-300 mt-1">Captação segmentada por praça para Coloproctologia e Cirurgia Geral.</p>
+
+            <div class="mt-4 space-y-2">
+              <div class="p-2.5 bg-teal-950/70 rounded-xl border border-teal-500/40 flex items-center justify-between text-xs">
+                <span class="font-bold text-teal-300">1. Arujá</span>
+                <span class="font-extrabold text-white">789 cliques (11 conv.)</span>
+              </div>
+              <div class="p-2.5 bg-slate-800/90 rounded-xl border border-slate-700 flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-200">2. Osasco</span>
+                <span class="font-bold text-teal-300">369 cliques</span>
+              </div>
+              <div class="p-2.5 bg-slate-800/90 rounded-xl border border-slate-700 flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-200">3. São Paulo</span>
+                <span class="font-bold text-teal-300">341 cliques (4 conv.)</span>
+              </div>
+              <div class="p-2.5 bg-slate-800/90 rounded-xl border border-slate-700 flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-200">4. Guarulhos</span>
+                <span class="font-bold text-teal-300">257 cliques (3 conv.)</span>
+              </div>
+              <div class="p-2.5 bg-slate-800/90 rounded-xl border border-slate-700 flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-200">5. Itaquaquecetuba</span>
+                <span class="font-bold text-teal-300">256 cliques</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+            Clique nos marcadores do mapa para visualizar o desempenho de cada localidade.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 6: AUTORIDADE & PROVA SOCIAL NA DOCTORALIA -->
+    <section class="bg-white rounded-[2rem] p-6 lg:p-8 border border-slate-200/60 shadow-lg shadow-slate-200/30">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Autoridade &amp; Prova Social na Doctoralia</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Patrimônio de reputação construído desde setembro de 2022 em parceria com a M360.</p>
+        </div>
+        <div class="flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold self-start sm:self-auto">
+          <span>Doctoralia Perfil Verificado</span>
+          <span class="text-amber-500 tracking-wider">★★★★★</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card Opiniões Totais -->
+        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Patrimônio de Opiniões</span>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-4xl font-black text-slate-900">1.447</span>
+              <span class="text-sm font-bold text-emerald-600">Avaliações Validadas</span>
+            </div>
+            <div class="flex items-center gap-1 text-amber-500 text-lg mt-1">
+              ★★★★★
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 mt-4 leading-relaxed">
+            Com 1.447 avaliações de nota máxima, o Dr. Renato Hiroaki Yamashita é referência absoluta em Coloproctologia e Cirurgia Geral na Grande São Paulo, transmitindo segurança decisiva para procedimentos cirúrgicos.
+          </p>
+        </div>
+
+        <!-- Card Novas Opiniões -->
+        <div class="p-6 bg-teal-50/60 rounded-2xl border border-teal-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-teal-800 uppercase tracking-wider">Atualizações no Período</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-600 text-white">+31 Novas</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-4xl font-black text-teal-700">31</span>
+              <span class="text-sm font-semibold text-teal-900">avaliações recentes</span>
+            </div>
+          </div>
+          <div class="mt-4 p-3 bg-white/80 rounded-xl border border-teal-200/70 text-xs text-teal-950 leading-relaxed font-medium">
+            Sabemos que mais de 70% dos pacientes que entram no perfil médico consultam as avaliações antes de marcar a consulta. A conquista contínua de +31 novas opiniões sustenta a alta taxa de conversão dos 2.303 acessos ao perfil e 525 ligações.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7: ANÁLISE DE CONCORRÊNCIA & COMPARATIVO DE MERCADO -->
+    <section class="bg-white rounded-[2rem] p-6 lg:p-8 border-2 border-slate-900/15 shadow-xl shadow-slate-200/50 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-slate-900 text-teal-400">
+              Inteligência Competitiva
+            </span>
+            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Análise de Concorrência &amp; Comparativo de Mercado</h2>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            Posicionamento frente às médias da Doctoralia/M360, mapeamento de leilão no Google Ads e perfil qualitativo dos 6 concorrentes diretos.
+          </p>
+        </div>
+        <span class="text-xs font-bold px-3 py-1.5 bg-amber-50 text-amber-900 border border-amber-300 rounded-xl self-start sm:self-auto">
+          6 Concorrentes Mapeados
+        </span>
+      </div>
+
+      <!-- BLOCO 1 (NO TOPO): COMPARATIVO DE MERCADO -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Comparativo de Mercado • Doctoralia &amp; M360</h3>
+          <span class="text-xs font-semibold text-teal-700">Vantagem Competitiva em Reputação &amp; Ticket</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Card 1: Agendamento Online -->
+          <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Agendamento Online</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-600 text-white">15,5x Doctoralia</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span class="text-4xl font-black text-slate-900">31</span>
+                <span class="text-xs font-semibold text-slate-600">agendamentos online</span>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600">Média Doctoralia:</span>
+                <strong class="text-slate-800">2 agendamentos</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600">Média M360:</span>
+                <strong class="text-slate-800">39 agendamentos</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Valor de Consulta -->
+          <div class="p-6 bg-teal-50/60 rounded-2xl border border-teal-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-teal-900 uppercase tracking-wider">Valor de Consulta</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-600 text-white">Alta Atratividade</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span class="text-4xl font-black text-teal-700">R$ 383</span>
+                <span class="text-xs font-semibold text-teal-900">ticket médio</span>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-teal-200/70 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600">Média Doctoralia:</span>
+                <strong class="text-slate-800">R$ 510</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600">Média M360:</span>
+                <strong class="text-slate-800">R$ 486</strong>
+              </div>
+              <p class="text-[11px] text-teal-950 font-medium pt-1">
+                Valor 24,9% mais acessível que a média da plataforma, aumentando a conversão frente aos concorrentes diretos.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Total de Opiniões -->
+          <div class="p-6 bg-amber-50/50 rounded-2xl border border-amber-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-900 uppercase tracking-wider">Total de Opiniões</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white">15,1x Média</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span class="text-4xl font-black text-amber-700">1.447</span>
+                <span class="text-sm font-bold text-amber-900">opiniões</span>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-amber-200/70 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600">Média Doctoralia:</span>
+                <strong class="text-slate-800">96 opiniões</strong>
+              </div>
+              <p class="text-[11px] text-amber-950 font-medium pt-1">
+                Diferencial competitivo imbatível: 15x mais avaliações que a média do mercado, fator decisivo quando o paciente compara os sites dos concorrentes.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BLOCO 2 (ABAIXO DO COMPARATIVO): CONCORRENTES DIRETOS COM PERDA DE LEILÕES (TODOS NA MESMA COR) -->
+      <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950">
+              Google Ads • Informações de Leilão
+            </span>
+            <h3 class="text-base font-extrabold text-white mt-1.5">Concorrentes Diretos com Perda de Leilões no Google Ads</h3>
+          </div>
+          <span class="text-xs text-slate-400 font-medium">Disputa em Cirurgia Geral, Bariátrica e Coloproctologia</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+          <!-- Todos os 6 sites padronizados na mesma cor -->
+          <div class="p-3.5 bg-slate-800/90 rounded-xl border border-slate-700/80 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+              <span class="font-mono text-xs font-bold text-white">drmillerbarreto.com.br</span>
+            </div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded">Leilão Ativo</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-800/90 rounded-xl border border-slate-700/80 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+              <span class="font-mono text-xs font-bold text-white">allanantonelli.com.br</span>
+            </div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded">Leilão Ativo</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-800/90 rounded-xl border border-slate-700/80 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+              <span class="font-mono text-xs font-bold text-white">danielthome.com</span>
+            </div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded">Leilão Ativo</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-800/90 rounded-xl border border-slate-700/80 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+              <span class="font-mono text-xs font-bold text-white">drfranciscosergi.com.br</span>
+            </div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded">Leilão Ativo</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-800/90 rounded-xl border border-slate-700/80 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+              <span class="font-mono text-xs font-bold text-white">drvagnerjeismann.com.br</span>
+            </div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded">Leilão Ativo</span>
+          </div>
+
+          <div class="p-3.5 bg-slate-800/90 rounded-xl border border-slate-700/80 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+              <span class="font-mono text-xs font-bold text-white">brunoyuki.com.br</span>
+            </div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded">Leilão Ativo</span>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-300 mt-4 pt-3 border-t border-slate-800 leading-relaxed">
+          <strong class="text-amber-300">Leitura Estratégica:</strong> Esses 6 domínios disputam diretamente as mesmas buscas de procedimentos (vesícula, hérnia, hemorroida e bariátrica). Manter a presença no topo da página (hoje em <strong>74,58%</strong>) e ampliar a parcela de impressões nas praças-chave impede que esses concorrentes capturem os pacientes de maior ticket cirúrgico.
+        </p>
+      </div>
+
+      <!-- BLOCO 3 (ABAIXO DO LEILÃO): PERFIL QUALITATIVO DOS 6 CONCORRENTES DIRETOS -->
+      <div class="bg-slate-900 rounded-2xl p-6 lg:p-8 text-white">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 font-bold text-sm">
+              ID
+            </span>
+            <div>
+              <h3 class="text-lg font-extrabold text-white tracking-tight">Perfil Qualitativo dos Concorrentes Diretos de Leilão</h3>
+              <p class="text-xs text-slate-400">Análise detalhada de posicionamento, credenciais e vulnerabilidades frente ao Dr. Renato Hiroaki Yamashita.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-slate-800">
+          
+          <!-- CONCORRENTE 1: Dr. Allan Antonelli -->
+          <div class="bg-white rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800">
+                  ✕ Não Possui Perfil na Doctoralia
+                </span>
+              </div>
+              <h4 class="text-xl font-extrabold text-slate-900">Dr. Allan Antonelli</h4>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">allanantonelli.com.br • Especialista em Parede Abdominal &amp; Hérnias</p>
+
+              <div class="mt-4 space-y-3">
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Foco Cirúrgico &amp; Posicionamento:</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Cirurgia Geral e Avançada de Parede Abdominal (Hérnias e Diástase dos Músculos Retos). Atua fortemente em Videolaparoscopia e Cirurgia Robótica.
+                  </p>
+                </div>
+
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Credenciais &amp; Corpo Clínico:</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Membro da SBH, Assistente do Grupo de Parede Abdominal do HC-FMUSP, Doutorando na USP. Atua nos Hospitais Sírio-Libanês e Rede D'Or.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 bg-amber-50/80 rounded-xl border border-amber-300/80">
+              <p class="text-xs font-extrabold text-amber-950">⚡ Análise Competitiva:</p>
+              <p class="text-xs text-amber-950/90 mt-1 leading-relaxed">
+                Teve o maior crescimento de lances (79,75% posição superior). Porém, como <strong>não possui perfil na Doctoralia</strong>, depende 100% de tráfego de landing page, tornando-se vulnerável contra a imensa prova social do Dr. Renato (<strong>1.447 avaliações 5.0★</strong>).
+              </p>
+            </div>
+          </div>
+
+          <!-- CONCORRENTE 2: Dr. Miller Barreto -->
+          <div class="bg-white rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800">
+                  ✕ Não Possui Perfil na Doctoralia
+                </span>
+              </div>
+              <h4 class="text-xl font-extrabold text-slate-900">Dr. Miller Barreto</h4>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">drmillerbarreto.com.br • Bariátrica, Metabólica &amp; Digestivo</p>
+
+              <div class="mt-4 space-y-3">
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Foco Cirúrgico &amp; Posicionamento:</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Cirurgia Geral, Aparelho Digestivo, com foco principal em Cirurgia Bariátrica e Metabólica, Videolaparoscopia e Gastroenterologia.
+                  </p>
+                </div>
+
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Credenciais &amp; Corpo Clínico:</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Doutorando em Gastroenterologia na USP (HC-FMUSP / ICESP). Corpo clínico em múltiplos hospitais: Sírio-Libanês, Vila Nova Star, 9 de Julho, Samaritano, HCOR, Santa Catarina e Rede D'Or.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 bg-emerald-50/80 rounded-xl border border-emerald-300/80">
+              <p class="text-xs font-extrabold text-emerald-950">🎯 Análise Competitiva:</p>
+              <p class="text-xs text-emerald-950/90 mt-1 leading-relaxed">
+                Apresenta sobreposição nos leilões do Aparelho Digestivo e Bariátrica. Também <strong>não possui perfil ativo na Doctoralia</strong>, criando um abismo de conversão favorável ao Dr. Renato nas buscas por especialistas cirúrgicos.
+              </p>
+            </div>
+          </div>
+
+          <!-- CONCORRENTE 3: Dr. Daniel Caldeira Thomé -->
+          <div class="bg-white rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-teal-100 text-teal-900">
+                  Perfil na Doctoralia (16 Opiniões)
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900">
+                  Sem Agenda Disponível
+                </span>
+              </div>
+              <h4 class="text-xl font-extrabold text-slate-900">Dr. Daniel Caldeira Thomé</h4>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">danielthome.com • Cirurgia Oncológica</p>
+
+              <div class="mt-4 space-y-3">
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Foco Cirúrgico &amp; Posicionamento:</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Cirurgia geral e oncológica, com ênfase em procedimentos minimamente invasivos, cirurgia robótica e tratamento de tumores do aparelho digestivo.
+                  </p>
+                </div>
+
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Credenciais &amp; Corpo Clínico:</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Possui RQE em Cirurgia Geral e Cirurgia Oncológica, certificação em cirurgia robótica e atuação em hospitais de referência em São Paulo. Atende em Pinheiros e Tatuapé.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 bg-amber-50/80 rounded-xl border border-amber-300/80">
+              <p class="text-xs font-extrabold text-amber-950">⚡ Análise Competitiva:</p>
+              <p class="text-xs text-amber-950/90 mt-1 leading-relaxed">
+                Posiciona-se como cirurgião oncológico, com presença digital estruturada. Possui perfil na Doctoralia com 16 opiniões, mas <strong>sem agenda disponível</strong>. A ausência de horários limita a conversão direta pela plataforma.
+              </p>
+            </div>
+          </div>
+
+          <!-- CONCORRENTE 4: Dr. Francisco Sergi -->
+          <div class="bg-white rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-teal-100 text-teal-900">
+                  Perfil na Doctoralia (264 Opiniões)
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900">
+                  Sem Agenda Disponível
+                </span>
+              </div>
+              <h4 class="text-xl font-extrabold text-slate-900">Dr. Francisco Sergi</h4>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">drfranciscosergi.com.br • Cirurgia do Aparelho Digestivo</p>
+
+              <div class="mt-4 space-y-3">
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Foco Cirúrgico &amp; Posicionamento:</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Cirurgia do aparelho digestivo, robótica e oncológica, com atuação em doenças da vesícula, hérnias, tumores digestivos e transplantes.
+                  </p>
+                </div>
+
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Credenciais &amp; Corpo Clínico:</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Destaca experiência em cirurgia digestiva de alta complexidade, atuação em equipes de transplantes e consultório na região dos Jardins (São Paulo).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 bg-emerald-50/80 rounded-xl border border-emerald-300/80">
+              <p class="text-xs font-extrabold text-emerald-950">🎯 Análise Competitiva:</p>
+              <p class="text-xs text-emerald-950/90 mt-1 leading-relaxed">
+                Possui 264 opiniões na Doctoralia nos Jardins. Apesar do relevante histórico de avaliações, a <strong>ausência de agenda online aberta</strong> dá grande vantagem de agendamento imediato ao Dr. Renato.
+              </p>
+            </div>
+          </div>
+
+          <!-- CONCORRENTE 5: Dr. Vagner Jeismann (NOVO) -->
+          <div class="bg-white rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800">
+                  ✕ Não Possui Perfil na Doctoralia
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700">
+                  Agendamento: WhatsApp Site
+                </span>
+              </div>
+              <h4 class="text-xl font-extrabold text-slate-900">Dr. Vagner Jeismann</h4>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">drvagnerjeismann.com.br • Cirurgia do Aparelho Digestivo, Hepática &amp; Oncológica • SP</p>
+
+              <div class="mt-4 space-y-3">
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Foco Cirúrgico &amp; Posicionamento:</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Atua em cirurgia digestiva, com especialização em cirurgia do fígado e experiência em casos oncológicos. Tem formação pela USP e atuação no Serviço de Cirurgia do Fígado do Hospital das Clínicas.
+                  </p>
+                </div>
+
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Credenciais &amp; Corpo Clínico:</p>
+                  <ul class="text-xs text-slate-600 mt-1 space-y-1 list-disc list-inside leading-relaxed">
+                    <li>Especialista em Cirurgia Digestiva e Doutorado pela USP (concluído em 2024).</li>
+                    <li>Membro do Colégio Brasileiro de Cirurgia Digestiva e de Cirurgia Hepato-Pancreato-Biliar.</li>
+                    <li>Experiências internacionais em Johns Hopkins, Heidelberg e Baptist Health Miami (SP).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 bg-amber-50/80 rounded-xl border border-amber-300/80 space-y-2">
+              <p class="text-xs font-extrabold text-amber-950">⚡ Análise Competitiva:</p>
+              <div class="text-xs text-amber-950/95 space-y-1.5 leading-relaxed">
+                <p><strong>Vantagens sobre o Dr. Renato:</strong> Maior destaque acadêmico (doutorado pela USP), forte autoridade institucional associada ao Hospital das Clínicas, posicionamento específico em cirurgia hepática/oncológica e experiências internacionais.</p>
+                <p><strong>Desvantagens em relação ao Dr. Renato:</strong> Não possui perfil na Doctoralia e não apresenta o mesmo destaque para <strong>cirurgia bariátrica e coloproctologia</strong> — enquanto o Dr. Renato possui atuação mais abrangente em diferentes frentes do aparelho digestivo.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONCORRENTE 6: Dr. Bruno Yuki Yoshida (NOVO) -->
+          <div class="bg-white rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-teal-100 text-teal-900">
+                  Perfil na Doctoralia (46 Opiniões • 5.0★)
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-900">
+                  Presencial &amp; Teleconsulta
+                </span>
+              </div>
+              <h4 class="text-xl font-extrabold text-slate-900">Dr. Bruno Yuki Yoshida</h4>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">brunoyuki.com.br • Cirurgia do Aparelho Digestivo &amp; Cirurgia Oncológica • SP</p>
+
+              <div class="mt-4 space-y-3">
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Foco Cirúrgico &amp; Posicionamento:</p>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Forte especialização em doenças do aparelho digestivo, principalmente tratamentos oncológicos (câncer de estômago, intestino, pâncreas e esôfago), atuando também com videolaparoscopia e cirurgia robótica.
+                  </p>
+                </div>
+
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
+                  <p class="text-xs font-extrabold text-slate-800">Credenciais &amp; Corpo Clínico:</p>
+                  <ul class="text-xs text-slate-600 mt-1 space-y-1 list-disc list-inside leading-relaxed">
+                    <li>Graduação pela UFRJ, Residência em Cirurgia Geral e Oncológica (HSPE) e Mestrado pela UNIFESP.</li>
+                    <li>Título de especialista em Cirurgia do Aparelho Digestivo e qualificação em Cirurgia Oncológica Digestiva.</li>
+                    <li>Diretor e sócio-fundador da ECMI (acreditação internacional Qmentum IQG nível Diamante).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 bg-emerald-50/80 rounded-xl border border-emerald-300/80 space-y-2">
+              <p class="text-xs font-extrabold text-emerald-950">🎯 Análise Competitiva:</p>
+              <div class="text-xs text-emerald-950/95 space-y-1.5 leading-relaxed">
+                <p><strong>Vantagens sobre o Dr. Renato:</strong> Perfil estruturado na Doctoralia (46 opiniões e nota 5,0), agenda online com teleconsulta, forte autoridade em cirurgia oncológica digestiva, liderança em equipe especializada e prova social detalhada.</p>
+                <p><strong>Desvantagens em relação ao Dr. Renato:</strong> Posicionamento mais restrito à cirurgia oncológica, sem ênfase em <strong>bariátrica e coloproctologia</strong> como áreas centrais (além de possuir 46 avaliações frente às <strong>1.447 opiniões</strong> do Dr. Renato).</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RODAPÉ CORPORATIVO -->
+    <footer class="pt-6 pb-12 border-t border-slate-200 text-center text-xs text-slate-500">
+      <p class="font-medium">Mídias 360 • Doctoralia Partner - Consultoria de Performance e Inteligência de Marketing Médico</p>
+      <p class="text-[11px] text-slate-400 mt-1">Relatório executivo de performance • Dr. Renato Hiroaki Yamashita — Coloproctologia &amp; Cirurgia Geral.</p>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPTS & CHARTS -->
+  <script>
+    // Plugin Nativo para Desenhar Rótulos de Dados Nítidos sobre as Barras
+    const nativeDataLabelsPlugin = {
+      id: 'nativeDataLabels',
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        chart.data.datasets.forEach((dataset, datasetIndex) => {
+          if (dataset.type === 'line') return;
+
+          const meta = chart.getDatasetMeta(datasetIndex);
+          meta.data.forEach((bar, index) => {
+            const val = dataset.data[index];
+            if (val !== undefined && val !== null) {
+              ctx.save();
+              ctx.font = '700 10.5px "Plus Jakarta Sans", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'bottom';
+              ctx.fillStyle = datasetIndex === 1 ? '#0f766e' : '#475569';
+              ctx.fillText(val, bar.x, bar.y - 4);
+              ctx.restore();
+            }
+          });
+        });
+      }
+    };
+
+    // Gráfico de Histórico de Agendamentos (Janeiro a Novembro)
+    const ctxHistory = document.getElementById('appointmentsHistoryChart').getContext('2d');
+    new Chart(ctxHistory, {
+      type: 'bar',
+      data: {
+        labels: [
+          'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+          'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro'
+        ],
+        datasets: [
+          {
+            label: 'Tendência Geral',
+            data: [453, 367, 443, 330, 265, 304, 314, 357, 262, 343, 281],
+            type: 'line',
+            borderColor: '#f59e0b',
+            backgroundColor: '#f59e0b',
+            borderWidth: 2.5,
+            tension: 0.35,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#f59e0b',
+            pointBorderWidth: 2,
+            pointRadius: 4,
+            order: 1
+          },
+          {
+            label: 'Agendamentos Totais',
+            data: [453, 367, 443, 330, 265, 304, 314, 357, 262, 343, 281],
+            backgroundColor: [
+              '#0d9488', '#0d9488', '#0d9488', '#0d9488', '#0d9488', '#0d9488',
+              '#0d9488', '#0d9488', '#0d9488', '#0f766e', '#14b8a6'
+            ],
+            borderRadius: 8,
+            order: 2
+          },
+          {
+            label: 'Pacientes Novos',
+            data: [214, 150, 171, 123, 135, 104, 93, 117, 126, 121, 95],
+            backgroundColor: '#64748b',
+            borderRadius: 8,
+            order: 3
+          }
+        ]
+      },
+      plugins: [nativeDataLabelsPlugin],
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              boxWidth: 12,
+              font: { family: "'Plus Jakarta Sans'", size: 11, weight: '600' },
+              color: '#334155'
+            }
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}`
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 510,
+            ticks: { font: { family: "'Plus Jakarta Sans'", size: 10 } },
+            grid: { color: '#f1f5f9' }
+          },
+          x: {
+            ticks: { font: { family: "'Plus Jakarta Sans'", size: 10, weight: '600' } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    // Mapa Leaflet - 5 Localidades (Osasco, São Paulo, Arujá, Guarulhos e Itaquaquecetuba) - Apenas pinos, sem raio
+    const cities = [
+      {
+        name: 'Arujá (SP)',
+        info: '789 cliques • 11 conversões',
+        coords: [-23.3964, -46.3208],
+        color: '#0d9488',
+        open: true
+      },
+      {
+        name: 'Osasco (SP)',
+        info: '369 cliques',
+        coords: [-23.5329, -46.7915],
+        color: '#f59e0b',
+        open: false
+      },
+      {
+        name: 'São Paulo (SP)',
+        info: '341 cliques • 4 conversões',
+        coords: [-23.5505, -46.6333],
+        color: '#0d9488',
+        open: false
+      },
+      {
+        name: 'Guarulhos (SP)',
+        info: '257 cliques • 3 conversões',
+        coords: [-23.4538, -46.5333],
+        color: '#f59e0b',
+        open: false
+      },
+      {
+        name: 'Itaquaquecetuba (SP)',
+        info: '256 cliques',
+        coords: [-23.4864, -46.3483],
+        color: '#0d9488',
+        open: false
+      }
+    ];
+
+    const map = L.map('map', {
+      center: [-23.48, -46.55],
+      zoom: 10,
+      scrollWheelZoom: false
+    });
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    }).addTo(map);
+
+    const bounds = [];
+
+    cities.forEach((c) => {
+      const icon = L.divIcon({
+        className: 'custom-city-pin',
+        html: `<div style="background-color: ${c.color}; width: 17px; height: 17px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 10px rgba(0,0,0,0.4);"></div>`,
+        iconSize: [17, 17],
+        iconAnchor: [8.5, 8.5]
+      });
+
+      const marker = L.marker(c.coords, { icon })
+        .addTo(map)
+        .bindPopup(`<b>${c.name}</b><br>${c.info}`);
+
+      if (c.open) marker.openPopup();
+
+      bounds.push(c.coords);
+    });
+
+    map.fitBounds(bounds, { padding: [55, 55] });
+  </script>
+</body>
+</html>
